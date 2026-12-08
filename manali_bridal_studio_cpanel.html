@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manali Bridal Studio | මනාලි මංගල හැඩගැන්වීම්</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Sinhala Serif + Luxury English Serif & Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary-red: #8B0000;
+      --primary-red-light: #B91C1C;
+      --accent-gold: #F59E0B;
+      --accent-gold-dark: #D97706;
+      --accent-gold-soft: #FDE68A;
+      --bg-cream: #FFFBEB;
+      --surface-card: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Serif Sinhala', sans-serif;
+      background-color: var(--bg-cream);
+      color: #291815;
+    }
+
+    .font-bridal-serif {
+      font-family: 'Playfair Display', 'Noto Serif Sinhala', serif;
+    }
+
+    .font-sinhala {
+      font-family: 'Noto Serif Sinhala', serif;
+    }
+
+    /* Dynamic Theme Utility Classes */
+    .bg-brand-red { background-color: var(--primary-red); }
+    .bg-brand-red-light { background-color: var(--primary-red-light); }
+    .text-brand-red { color: var(--primary-red); }
+    .border-brand-red { border-color: var(--primary-red); }
+
+    .bg-brand-gold { background-color: var(--accent-gold); }
+    .bg-brand-gold-dark { background-color: var(--accent-gold-dark); }
+    .bg-brand-gold-soft { background-color: var(--accent-gold-soft); }
+    .text-brand-gold { color: var(--accent-gold); }
+    .text-brand-gold-soft { color: var(--accent-gold-soft); }
+    .border-brand-gold { border-color: var(--accent-gold); }
+
+    .hero-gradient {
+      background: radial-gradient(circle at 80% 25%, rgba(245, 158, 11, 0.25) 0%, transparent 45%),
+                  linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-light) 55%, #580000 100%);
+    }
+
+    .gold-shimmer-btn {
+      background: linear-gradient(135deg, var(--accent-gold-soft) 0%, var(--accent-gold) 50%, var(--accent-gold-dark) 100%);
+      color: #3b0707;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gold-shimmer-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.5);
+    }
+
+    /* Subtle Mandala / Lotus Decorative Pattern */
+    .mandala-bg {
+      background-image: radial-gradient(rgba(253, 230, 138, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(245, 158, 11, 0.1) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #fef3c7; }
+    ::-webkit-scrollbar-thumb { background: var(--primary-red); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-red-950">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: CUSTOMER BRIDAL WEBSITE                                       -->
+  <!-- ===================================================================== -->
+  <div id="customer-view" class="min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-red text-brand-gold-soft text-xs sm:text-sm py-2 px-4 border-b border-amber-500/30">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-4">
+          <span><i class="fa-solid fa-phone text-amber-400 mr-1.5"></i><span id="top-phone">077 123 4567</span></span>
+          <span class="hidden sm:inline"><i class="fa-solid fa-location-dot text-amber-400 mr-1.5"></i><span id="top-address">No. 45, Kandy Road, Colombo 07</span></span>
+        </div>
+        <div class="flex items-center gap-3 ml-auto">
+          <span id="top-hours" class="hidden md:inline text-amber-200/90">Open: 8.30 AM - 7.30 PM</span>
+          <!-- Bilingual Toggle -->
+          <button onclick="toggleLanguage()" id="lang-toggle-btn" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-100 font-medium transition">
+            සිංහල / EN
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b-2 border-amber-300/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <!-- Brand Logo with Lotus/Crown Motif -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 rounded-2xl bg-brand-red flex items-center justify-center shadow-md border-2 border-amber-400 group-hover:scale-105 transition">
+            <!-- Custom SVG Lotus Crown -->
+            <svg class="w-7 h-7 text-amber-300" viewBox="0 0 64 64" fill="currentColor">
+              <path d="M32 8c-4 8-7 14-7 21 0 5 3 9 7 11 4-2 7-6 7-11 0-7-3-13-7-21zm-14 10c-2 7-2 13 1 18 2 4 6 6 10 6-2-4-3-9-2-14 1-4-4-8-9-10zm28 0c-5 2-10 6-9 10 1 5 0 10-2 14 4 0 8-2 10-6 3-5 3-11 1-18zM10 31c1 6 4 11 9 14 4 2 8 2 11 1-4-2-7-5-8-9-1-4-7-6-12-6zm44 0c-5 0-11 2-12 6-1 4-4 7-8 9 3 1 7 1 11-1 5-3 8-8 9-14zM16 50h32a2 2 0 010 4H16a2 2 0 010-4z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="nav-salon-name" class="font-bridal-serif text-xl sm:text-2xl font-extrabold text-brand-red tracking-tight leading-none">
+              Manali Bridal
+            </h1>
+            <p id="nav-tagline" class="text-[11px] sm:text-xs font-semibold text-amber-700 tracking-wider uppercase mt-0.5">
+              මනාලි මංගල හැඩගැන්වීම්
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 font-semibold text-sm text-stone-700">
+          <a href="#home" data-i18n="navHome" class="hover:text-brand-red transition">මුල් පිටුව</a>
+          <a href="#services" data-i18n="navServices" class="hover:text-brand-red transition">සේවාවන්</a>
+          <a href="#packages" data-i18n="navPackages" class="hover:text-brand-red transition">මංගල පැකේජ</a>
+          <a href="#gallery" data-i18n="navGallery" class="hover:text-brand-red transition">ඡායාරූප එකතුව</a>
+          <a href="#booking" data-i18n="navBook" class="hover:text-brand-red transition">දිනයක් වෙන්කරන්න</a>
+        </nav>
+
+        <!-- Action Buttons: cPanel & Mobile Menu -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openCpanel()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-red text-amber-200 hover:opacity-95 font-semibold text-xs sm:text-sm shadow-md border border-amber-400/50 transition">
+            <i class="fa-solid fa-sliders text-amber-300"></i>
+            <span>cPanel</span>
+            <span class="hidden sm:inline text-[11px] bg-amber-400/20 px-1.5 py-0.5 rounded text-amber-100">Admin</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-amber-300 text-brand-red hover:bg-amber-50" aria-label="Menu">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-amber-50 border-t border-amber-200 px-4 py-4 space-y-2 font-semibold text-brand-red">
+        <a href="#home" onclick="toggleMobileMenu()" data-i18n="navHome" class="block py-2 px-3 rounded-lg hover:bg-amber-100">මුල් පිටුව</a>
+        <a href="#services" onclick="toggleMobileMenu()" data-i18n="navServices" class="block py-2 px-3 rounded-lg hover:bg-amber-100">සේවාවන්</a>
+        <a href="#packages" onclick="toggleMobileMenu()" data-i18n="navPackages" class="block py-2 px-3 rounded-lg hover:bg-amber-100">මංගල පැකේජ</a>
+        <a href="#gallery" onclick="toggleMobileMenu()" data-i18n="navGallery" class="block py-2 px-3 rounded-lg hover:bg-amber-100">ඡායාරූප එකතුව</a>
+        <a href="#booking" onclick="toggleMobileMenu()" data-i18n="navBook" class="block py-2 px-3 rounded-lg bg-brand-red text-amber-200 text-center">දිනයක් වෙන්කරන්න</a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-gradient mandala-bg relative overflow-hidden text-white py-16 sm:py-24 lg:py-28 border-b-4 border-amber-400">
+      <!-- Decorative Gold Corner Ornaments -->
+      <div class="absolute top-0 left-0 w-40 h-40 border-t-4 border-l-4 border-amber-400/30 rounded-tl-3xl m-4 pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-40 h-40 border-b-4 border-r-4 border-amber-400/30 rounded-br-3xl m-4 pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold">
+            <i class="fa-solid fa-crown text-amber-300"></i>
+            <span id="hero-badge">Sri Lanka's Premier Royal Bridal Studio</span>
+          </div>
+
+          <h2 id="hero-heading" class="font-bridal-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-amber-50 drop-shadow">
+            ඔබේ සිහින මංගල දිනය වඩාත් සුන්දර කරන්න - Manali Bridal
+          </h2>
+
+          <p id="hero-subheading" class="text-base sm:text-lg text-amber-100/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            සාම්ප්‍රදායික උඩරට (Kandyan), ඉන්දියානු සහ නවීන මනාලි හැඩගැන්වීම් සමඟ ඔබේ ජීවිතයේ සුන්දරම දිනය රාජකීය ලෙස සරසා ගන්න.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#booking" class="gold-shimmer-btn px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base shadow-xl flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span data-i18n="ctaBook">උපදේශනයක් වෙන්කරන්න</span>
+            </a>
+            <a href="#packages" class="px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-white/10 hover:bg-white/20 text-amber-100 border border-amber-300/50 backdrop-blur-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-gem text-amber-300"></i>
+              <span data-i18n="ctaPackages">මංගල පැකේජ බලන්න</span>
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-amber-300/20 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-bridal-serif text-2xl sm:text-3xl font-bold text-amber-300">850+</p>
+              <p class="text-xs text-amber-100/80" data-i18n="statBrides">සතුටු වූ මනාලියන්</p>
+            </div>
+            <div>
+              <p class="font-bridal-serif text-2xl sm:text-3xl font-bold text-amber-300">10+ Yrs</p>
+              <p class="text-xs text-amber-100/80" data-i18n="statExp">පළපුරුද්ද</p>
+            </div>
+            <div>
+              <p class="font-bridal-serif text-2xl sm:text-3xl font-bold text-amber-300">100%</p>
+              <p class="text-xs text-amber-100/80" data-i18n="statLuxury">උසස් තත්ත්වයේ ආලේපන</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Artistic Bridal Showcase Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md rounded-3xl p-3 bg-gradient-to-br from-amber-300 via-amber-500 to-red-900 shadow-2xl">
+            <div class="rounded-2xl bg-gradient-to-b from-red-950 via-red-900 to-amber-950 p-6 sm:p-8 text-center border border-amber-300/40 relative overflow-hidden">
+              <!-- Traditional Ornamental SVG Frame -->
+              <svg class="w-36 h-36 mx-auto mb-4 text-amber-300 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="2"/>
+                <!-- Stylized Kandyan Bridal Silhouette & Crown -->
+                <path d="M60 20L65 30L76 28L70 38L78 46L66 46L60 56L54 46L42 46L50 38L44 28L55 30L60 20Z" fill="#FDE68A"/>
+                <circle cx="60" cy="64" r="14" fill="#F59E0B" fill-opacity="0.3" stroke="#FDE68A" stroke-width="2"/>
+                <path d="M36 96C36 82 47 76 60 76C73 76 84 82 84 96" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+                <path d="M45 84C52 90 68 90 75 84" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-semibold mb-2">
+                2026 Bridal Collection
+              </span>
+              <h3 class="font-bridal-serif text-2xl font-bold text-amber-100 mb-2">
+                උඩරට සහ නවීන මනාලි හැඩගැන්වීම්
+              </h3>
+              <p class="text-xs sm:text-sm text-amber-200/80 mb-5">
+                Kandyan Osariya • Bridal Jewellery • HD & Airbrush Makeup • Homecoming
+              </p>
+              <div class="p-3 rounded-xl bg-black/30 border border-amber-400/30 flex items-center justify-between text-left">
+                <div>
+                  <p class="text-[11px] text-amber-300 uppercase font-bold">Special Offer</p>
+                  <p class="text-xs sm:text-sm text-white font-semibold">Free Bridal Trial & Skin Consultation</p>
+                </div>
+                <a href="#booking" class="px-3 py-1.5 rounded-lg bg-amber-400 text-red-950 font-bold text-xs hover:bg-amber-300 transition">
+                  Claim
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRIDAL SERVICES SECTION -->
+    <section id="services" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
+          Our Expertise
+        </span>
+        <h2 data-i18n="servicesTitle" class="font-bridal-serif text-3xl sm:text-4xl font-extrabold text-brand-red mt-3">
+          අපගේ විශේෂ මංගල සේවාවන්
+        </h2>
+        <p data-i18n="servicesSubtitle" class="text-stone-600 text-sm sm:text-base mt-2">
+          ඔබේ සමේ ස්වභාවයට සහ මංගල තේමාවට ගැළපෙන පරිදි සැකසූ සුවිශේෂී රූපලාවණ්‍ය සේවාවන්
+        </p>
+      </div>
+
+      <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- BRIDAL PACKAGES SECTION -->
+    <section id="packages" class="py-16 sm:py-20 bg-gradient-to-b from-amber-100/70 via-red-50/40 to-amber-50 border-y border-amber-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-red bg-amber-200/80 px-3 py-1 rounded-full border border-amber-400">
+            Royal Packages
+          </span>
+          <h2 data-i18n="packagesTitle" class="font-bridal-serif text-3xl sm:text-4xl font-extrabold text-brand-red mt-3">
+            මංගල හැඩගැන්වීම් පැකේජ
+          </h2>
+          <p data-i18n="packagesSubtitle" class="text-stone-600 text-sm sm:text-base mt-2">
+            ඔබේ අවශ්‍යතාවයට ගැළපෙන පැකේජය තෝරා පහසුවෙන් දිනය වෙන්කරවා ගන්න
+          </p>
+        </div>
+
+        <div id="packages-grid" class="grid md:grid-cols-3 gap-8 items-stretch">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BRIDAL LOOKBOOK / GALLERY SECTION -->
+    <section id="gallery" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
+            Bridal Lookbook
+          </span>
+          <h2 data-i18n="galleryTitle" class="font-bridal-serif text-3xl sm:text-4xl font-extrabold text-brand-red mt-3">
+            මනාලි හැඩගැන්වීම් එකතුව
+          </h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div id="gallery-filters" class="flex flex-wrap gap-2">
+          <button onclick="filterGallery('All')" class="gallery-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-red text-amber-200 shadow">
+            සියල්ල (All)
+          </button>
+          <button onclick="filterGallery('Kandyan')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-red border border-amber-300 hover:bg-amber-50">
+            උඩරට (Kandyan)
+          </button>
+          <button onclick="filterGallery('Indian')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-red border border-amber-300 hover:bg-amber-50">
+            ඉන්දියානු (Indian)
+          </button>
+          <button onclick="filterGallery('Homecoming')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-red border border-amber-300 hover:bg-amber-50">
+            දෙවන ගමන (Homecoming)
+          </button>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ONLINE APPOINTMENT BOOKING SECTION -->
+    <section id="booking" class="py-16 sm:py-20 bg-brand-red mandala-bg text-white border-t-4 border-amber-400">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Info -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
+            Reserve Your Date
+          </span>
+          <h2 data-i18n="bookTitle" class="font-bridal-serif text-3xl sm:text-4xl font-extrabold text-amber-50 leading-tight">
+            ඔබේ මංගල දිනය අදම වෙන්කරවා ගන්න
+          </h2>
+          <p data-i18n="bookSubtitle" class="text-amber-100/90 text-sm sm:text-base leading-relaxed">
+            පහත පෝරමය පුරවා ඔබේ දිනය වෙන්කරන්න. අපගේ ප්‍රධාන රූපලාවණ්‍ය ශිල්පිනිය ඔබව ඉක්මනින් සම්බන්ධ කර ගනු ඇත. (ඔබ ඇතුළත් කරන තොරතුරු cPanel හි සටහන් වේ).
+          </p>
+
+          <div class="space-y-3 pt-2 text-sm text-amber-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/20 flex items-center justify-center text-amber-300 border border-amber-400/30">
+                <i class="fa-solid fa-phone-volume"></i>
+              </div>
+              <div>
+                <p class="text-xs text-amber-300">Hotline / Call</p>
+                <p id="book-phone" class="font-bold">077 123 4567</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/20 flex items-center justify-center text-amber-300 border border-amber-400/30">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+              </div>
+              <div>
+                <p class="text-xs text-amber-300">WhatsApp Consultation</p>
+                <p id="book-whatsapp" class="font-bold">+94 77 123 4567</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/20 flex items-center justify-center text-amber-300 border border-amber-400/30">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <p class="text-xs text-amber-300">Salon Address</p>
+                <p id="book-address" class="font-bold">No. 45, Kandy Road, Colombo 07</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Booking Form Card -->
+        <div class="lg:col-span-7">
+          <form onsubmit="submitBooking(event)" class="bg-white text-stone-800 rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-amber-300 space-y-5">
+            <h3 class="font-bridal-serif text-xl sm:text-2xl font-bold text-brand-red border-b border-amber-200 pb-3">
+              <i class="fa-solid fa-sparkles text-amber-500 mr-2"></i>
+              <span data-i18n="formHeader">මනාලි වෙන්කරවා ගැනීමේ පෝරමය</span>
+            </h3>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5" data-i18n="lblName">මනාලියගේ නම (Bride's Name) *</label>
+                <input type="text" id="booking-name" required placeholder="උදා: නිමාලි පෙරේරා" class="w-full px-4 py-3 rounded-xl border border-amber-300 focus:outline-none focus:ring-2 focus:ring-red-800 bg-amber-50/40 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5" data-i18n="lblPhone">දුරකථන / WhatsApp අංකය *</label>
+                <input type="tel" id="booking-phone" required placeholder="07X XXX XXXX" class="w-full px-4 py-3 rounded-xl border border-amber-300 focus:outline-none focus:ring-2 focus:ring-red-800 bg-amber-50/40 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5" data-i18n="lblDate">මංගල දිනය (Wedding Date) *</label>
+                <input type="date" id="booking-date" required class="w-full px-4 py-3 rounded-xl border border-amber-300 focus:outline-none focus:ring-2 focus:ring-red-800 bg-amber-50/40 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5" data-i18n="lblPackage">තෝරාගත් පැකේජය (Select Package)</label>
+                <select id="booking-package" class="w-full px-4 py-3 rounded-xl border border-amber-300 focus:outline-none focus:ring-2 focus:ring-red-800 bg-amber-50/40 text-sm font-semibold text-brand-red">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5" data-i18n="lblNotes">විශේෂ සටහන් (Additional Notes / Location)</label>
+              <textarea id="booking-notes" rows="3" placeholder="උඩරට / ඉන්දියානු, Homecoming හෝ හෝටලය පිළිබඳ විස්තර..." class="w-full px-4 py-3 rounded-xl border border-amber-300 focus:outline-none focus:ring-2 focus:ring-red-800 bg-amber-50/40 text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full gold-shimmer-btn py-3.5 rounded-2xl font-extrabold text-base shadow-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span data-i18n="btnSubmitBook">දිනය වෙන්කරන්න (Confirm Request)</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-950 text-amber-100/80 py-12 px-4 sm:px-6 lg:px-8 border-t-2 border-amber-500/40 mt-auto">
+      <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-stone-800">
+        <div class="space-y-3">
+          <h4 id="footer-salon-name" class="font-bridal-serif text-xl font-bold text-amber-300">Manali Bridal</h4>
+          <p id="footer-tagline" class="text-xs leading-relaxed text-stone-400">
+            ඔබේ සිහින මංගල දිනය වඩාත් සුන්දර කරන ශ්‍රී ලංකාවේ ප්‍රමුඛතම මනාලි හැඩගැන්වීමේ මධ්‍යස්ථානය.
+          </p>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <h5 class="font-bold text-amber-300 uppercase text-xs tracking-wider">Quick Links</h5>
+          <ul class="space-y-1.5 text-stone-400">
+            <li><a href="#home" class="hover:text-amber-300">Home / මුල් පිටුව</a></li>
+            <li><a href="#services" class="hover:text-amber-300">Services / සේවාවන්</a></li>
+            <li><a href="#packages" class="hover:text-amber-300">Bridal Packages / පැකේජ</a></li>
+            <li><a href="#booking" class="hover:text-amber-300">Book Now / වෙන්කරන්න</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <h5 class="font-bold text-amber-300 uppercase text-xs tracking-wider">Contact Info</h5>
+          <p class="text-stone-400"><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i><span id="footer-address">No. 45, Kandy Road, Colombo 07</span></p>
+          <p class="text-stone-400"><i class="fa-solid fa-phone text-amber-400 mr-2"></i><span id="footer-phone">077 123 4567</span></p>
+          <p class="text-stone-400"><i class="fa-solid fa-envelope text-amber-400 mr-2"></i><span id="footer-email">info@manalibridal.lk</span></p>
+        </div>
+
+        <div class="space-y-3">
+          <h5 class="font-bold text-amber-300 uppercase text-xs tracking-wider">Owner Control Panel</h5>
+          <p class="text-xs text-stone-400">වෙබ් අඩවියේ වර්ණ, පැකේජ සහ වෙන්කරවා ගැනීම් පාලනය කිරීමට පිවිසෙන්න.</p>
+          <button onclick="openCpanel()" class="px-4 py-2 rounded-xl bg-brand-red text-amber-200 border border-amber-400/50 text-xs font-bold hover:opacity-90 transition">
+            <i class="fa-solid fa-sliders mr-1.5"></i>Open Website cPanel
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-2">
+        <p>© 2026 <span id="copyright-name">Manali Bridal Studio</span>. All Rights Reserved.</p>
+        <p>Designed with Royal Red & Gold Elegance</p>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: BUILT-IN INTERACTIVE cPanel / ADMIN DASHBOARD                 -->
+  <!-- ===================================================================== -->
+  <div id="cpanel-view" class="hidden min-h-screen bg-stone-100 text-stone-800 flex flex-col">
+    <!-- cPanel Top Header -->
+    <header class="bg-stone-900 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-400 sticky top-0 z-50">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-red flex items-center justify-center border border-amber-400">
+          <i class="fa-solid fa-sliders text-amber-300"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-bold text-base sm:text-lg text-amber-300">Manali Bridal — cPanel</h2>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold">Live Sync Active</span>
+          </div>
+          <p class="text-xs text-stone-400">වෙබ් අඩවියේ වර්ණ, පැකේජ, සේවා සහ වෙන්කරවා ගැනීම් සජීවීව වෙනස් කරන්න</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="closeCpanel()" class="px-4 py-2 rounded-xl gold-shimmer-btn font-bold text-xs sm:text-sm shadow flex items-center gap-2">
+          <i class="fa-solid fa-eye"></i>
+          <span>වෙබ් අඩවිය බලන්න (View Live Site)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- cPanel Body Layout -->
+    <div class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid lg:grid-cols-12 gap-6">
+      <!-- Sidebar Navigation -->
+      <aside class="lg:col-span-3 space-y-2">
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-stone-200 space-y-1">
+          <button onclick="switchCpanelTab('general')" id="tab-btn-general" class="cpanel-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-bold bg-brand-red text-amber-200">
+            <i class="fa-solid fa-store w-5"></i>
+            <span>General & Hero (මූලික තොරතුරු)</span>
+          </button>
+
+          <button onclick="switchCpanelTab('theme')" id="tab-btn-theme" class="cpanel-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold text-stone-700 hover:bg-amber-50">
+            <i class="fa-solid fa-palette w-5 text-amber-600"></i>
+            <span>Theme & Colors (වර්ණ වෙනස් කිරීම)</span>
+          </button>
+
+          <button onclick="switchCpanelTab('packages')" id="tab-btn-packages" class="cpanel-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold text-stone-700 hover:bg-amber-50">
+            <i class="fa-solid fa-gem w-5 text-red-700"></i>
+            <span>Packages (මංගල පැකේජ)</span>
+          </button>
+
+          <button onclick="switchCpanelTab('services')" id="tab-btn-services" class="cpanel-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold text-stone-700 hover:bg-amber-50">
+            <i class="fa-solid fa-wand-magic-sparkles w-5 text-amber-600"></i>
+            <span>Services & Lookbook</span>
+          </button>
+
+          <button onclick="switchCpanelTab('bookings')" id="tab-btn-bookings" class="cpanel-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-left text-sm font-semibold text-stone-700 hover:bg-amber-50">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-calendar-check w-5 text-emerald-600"></i>
+              <span>Bookings (වෙන්කරවා ගැනීම්)</span>
+            </span>
+            <span id="cpanel-booking-badge" class="px-2 py-0.5 text-xs rounded-full bg-red-100 text-red-800 font-bold">0</span>
+          </button>
+
+          <button onclick="switchCpanelTab('backup')" id="tab-btn-backup" class="cpanel-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold text-stone-700 hover:bg-amber-50">
+            <i class="fa-solid fa-database w-5 text-stone-500"></i>
+            <span>Backup & Reset</span>
+          </button>
+        </div>
+
+        <!-- Quick Status Card -->
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-stone-700 space-y-1.5">
+          <p class="font-bold text-brand-red"><i class="fa-solid fa-circle-info mr-1"></i>ස්වයංක්‍රීයව සුරැකේ (Auto-Save)</p>
+          <p>ඔබ මෙහි සිදු කරන සෑම වෙනස්කමක්ම ස්වයංක්‍රීයව Save වන අතර, "View Live Site" ඔබා වහාම පරීක්ෂා කළ හැක.</p>
+        </div>
+      </aside>
+
+      <!-- Main cPanel Editor Content -->
+      <main class="lg:col-span-9 space-y-6">
+
+        <!-- TAB 1: GENERAL & HERO SETTINGS -->
+        <section id="cpanel-tab-general" class="cpanel-tab-panel bg-white rounded-3xl p-6 shadow-sm border border-stone-200 space-y-6">
+          <div class="border-b border-stone-200 pb-4 flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-brand-red">General & Hero Section Settings</h3>
+              <p class="text-xs text-stone-500">සැලෝන් එකේ නම, ප්‍රධාන සිරස්තල සහ සම්බන්ධතා තොරතුරු වෙනස් කරන්න</p>
+            </div>
+            <button onclick="saveGeneralSettings()" class="px-5 py-2.5 rounded-xl bg-brand-red text-amber-200 font-bold text-sm hover:opacity-95 shadow">
+              <i class="fa-solid fa-floppy-disk mr-1.5"></i>Save Changes
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Salon Name (සැලෝන් නම)</label>
+              <input type="text" id="cp-salon-name" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Tagline (උප පාඨය)</label>
+              <input type="text" id="cp-tagline" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Hero Badge Text</label>
+              <input type="text" id="cp-hero-badge" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Hero Main Heading (ප්‍රධාන සිරස්තලය)</label>
+              <input type="text" id="cp-hero-heading" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Hero Subheading (විස්තරය)</label>
+              <textarea id="cp-hero-subheading" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Phone Number</label>
+              <input type="text" id="cp-phone" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">WhatsApp Number</label>
+              <input type="text" id="cp-whatsapp" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Email Address</label>
+              <input type="email" id="cp-email" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Opening Hours</label>
+              <input type="text" id="cp-hours" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Salon Address (ලිපිනය)</label>
+              <input type="text" id="cp-address" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: THEME & COLORS -->
+        <section id="cpanel-tab-theme" class="cpanel-tab-panel hidden bg-white rounded-3xl p-6 shadow-sm border border-stone-200 space-y-6">
+          <div class="border-b border-stone-200 pb-4">
+            <h3 class="text-xl font-bold text-brand-red">Bridal Theme & Color Customizer (වර්ණ වෙනස් කිරීම)</h3>
+            <p class="text-xs text-stone-500">රතු සහ කහ/රන්වන් වර්ණ ඔබට අවශ්‍ය පරිදි වෙනස් කරන්න</p>
+          </div>
+
+          <!-- Preset Swatches -->
+          <div>
+            <p class="text-xs font-bold text-stone-700 mb-2.5">Quick Bridal Presets (ක්ෂණික වර්ණ තේමා):</p>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <button onclick="applyColorPreset('#8B0000', '#B91C1C', '#F59E0B', '#FFFBEB')" class="p-3 rounded-2xl border-2 border-amber-400 bg-amber-50/50 flex items-center gap-3 hover:shadow transition text-left">
+                <div class="flex -space-x-1">
+                  <span class="w-6 h-6 rounded-full bg-[#8B0000] border border-white"></span>
+                  <span class="w-6 h-6 rounded-full bg-[#F59E0B] border border-white"></span>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-stone-800">Royal Kandyan Red & Gold</p>
+                  <p class="text-[11px] text-stone-500">Default Classic</p>
+                </div>
+              </button>
+
+              <button onclick="applyColorPreset('#7F1D1D', '#991B1B', '#EAB308', '#FEFCE8')" class="p-3 rounded-2xl border border-stone-200 flex items-center gap-3 hover:shadow transition text-left">
+                <div class="flex -space-x-1">
+                  <span class="w-6 h-6 rounded-full bg-[#7F1D1D] border border-white"></span>
+                  <span class="w-6 h-6 rounded-full bg-[#EAB308] border border-white"></span>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-stone-800">Deep Maroon & Turmeric</p>
+                  <p class="text-[11px] text-stone-500">Traditional Warm</p>
+                </div>
+              </button>
+
+              <button onclick="applyColorPreset('#9F1239', '#BE123C', '#F59E0B', '#FFF1F2')" class="p-3 rounded-2xl border border-stone-200 flex items-center gap-3 hover:shadow transition text-left">
+                <div class="flex -space-x-1">
+                  <span class="w-6 h-6 rounded-full bg-[#9F1239] border border-white"></span>
+                  <span class="w-6 h-6 rounded-full bg-[#F59E0B] border border-white"></span>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-stone-800">Crimson Rose & Amber</p>
+                  <p class="text-[11px] text-stone-500">Modern Bridal</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Individual Color Pickers -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+            <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50">
+              <label class="block text-xs font-bold text-stone-700 mb-2">Primary Bridal Red</label>
+              <div class="flex items-center gap-3">
+                <input type="color" id="cp-color-red" onchange="updateCustomColors()" class="w-12 h-10 rounded cursor-pointer border-0" />
+                <span id="hex-red" class="text-xs font-mono font-bold">#8B0000</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50">
+              <label class="block text-xs font-bold text-stone-700 mb-2">Secondary Crimson</label>
+              <div class="flex items-center gap-3">
+                <input type="color" id="cp-color-red-light" onchange="updateCustomColors()" class="w-12 h-10 rounded cursor-pointer border-0" />
+                <span id="hex-red-light" class="text-xs font-mono font-bold">#B91C1C</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50">
+              <label class="block text-xs font-bold text-stone-700 mb-2">Royal Yellow / Gold</label>
+              <div class="flex items-center gap-3">
+                <input type="color" id="cp-color-gold" onchange="updateCustomColors()" class="w-12 h-10 rounded cursor-pointer border-0" />
+                <span id="hex-gold" class="text-xs font-mono font-bold">#F59E0B</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50">
+              <label class="block text-xs font-bold text-stone-700 mb-2">Page Cream Background</label>
+              <div class="flex items-center gap-3">
+                <input type="color" id="cp-color-bg" onchange="updateCustomColors()" class="w-12 h-10 rounded cursor-pointer border-0" />
+                <span id="hex-bg" class="text-xs font-mono font-bold">#FFFBEB</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: MANAGE PACKAGES -->
+        <section id="cpanel-tab-packages" class="cpanel-tab-panel hidden bg-white rounded-3xl p-6 shadow-sm border border-stone-200 space-y-6">
+          <div class="border-b border-stone-200 pb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-bold text-brand-red">Manage Bridal Packages (මංගල පැකේජ කළමනාකරණය)</h3>
+              <p class="text-xs text-stone-500">නව පැකේජ එකතු කරන්න, මිල ගණන් වෙනස් කරන්න හෝ ඉවත් කරන්න</p>
+            </div>
+          </div>
+
+          <!-- Add New Package Form -->
+          <form onsubmit="addPackage(event)" class="bg-amber-50/70 p-4 rounded-2xl border border-amber-300 space-y-3">
+            <h4 class="text-sm font-bold text-brand-red"><i class="fa-solid fa-plus-circle mr-1.5"></i>නව පැකේජයක් එකතු කරන්න (Add New Package)</h4>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <input type="text" id="new-pkg-name" required placeholder="පැකේජයේ නම (උදා: Diamond Kandyan)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+              <input type="text" id="new-pkg-price" required placeholder="මිල (උදා: Rs. 85,000)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+              <input type="text" id="new-pkg-badge" placeholder="Badge (උදා: Most Popular)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+            </div>
+            <div>
+              <input type="text" id="new-pkg-features" required placeholder="ඇතුළත් සේවා කොමාවකින් වෙන් කර ලියන්න (උදා: Kandyan Dressing, HD Makeup, Jewellery Set, Free Trial)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+            </div>
+            <div class="flex items-center justify-between">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-stone-700 cursor-pointer">
+                <input type="checkbox" id="new-pkg-featured" class="rounded text-red-800" />
+                <span>Highlight as Royal Signature Package (රතු සහ රන්වන් විශේෂ පැකේජයක් ලෙස පෙන්වන්න)</span>
+              </label>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-brand-red text-amber-200 font-bold text-xs sm:text-sm hover:opacity-95">
+                + Add Package
+              </button>
+            </div>
+          </form>
+
+          <!-- Existing Packages List -->
+          <div id="cpanel-packages-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- TAB 4: MANAGE SERVICES & LOOKBOOK -->
+        <section id="cpanel-tab-services" class="cpanel-tab-panel hidden bg-white rounded-3xl p-6 shadow-sm border border-stone-200 space-y-8">
+          <!-- Services Management -->
+          <div class="space-y-4">
+            <div class="border-b border-stone-200 pb-3">
+              <h3 class="text-xl font-bold text-brand-red">Manage Bridal Services (සේවාවන් කළමනාකරණය)</h3>
+            </div>
+
+            <form onsubmit="addService(event)" class="bg-amber-50/70 p-4 rounded-2xl border border-amber-300 grid sm:grid-cols-12 gap-3">
+              <input type="text" id="new-srv-title" required placeholder="සේවාවේ නම (උදා: Pre-Shoot Makeup)" class="sm:col-span-4 px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+              <input type="text" id="new-srv-desc" required placeholder="කෙටි විස්තරය..." class="sm:col-span-6 px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+              <button type="submit" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-brand-red text-amber-200 font-bold text-xs">
+                + Add
+              </button>
+            </form>
+
+            <div id="cpanel-services-list" class="grid sm:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Lookbook Gallery Management -->
+          <div class="space-y-4 pt-4 border-t border-stone-200">
+            <div>
+              <h3 class="text-xl font-bold text-brand-red">Manage Bridal Lookbook (ඡායාරූප එකතුව)</h3>
+              <p class="text-xs text-stone-500">නව Lookbook කාඩ්පත් එකතු කරන්න (Image URL එකක් හෝ ස්වයංක්‍රීය Bridal Artistic Card එකක් භාවිතා වේ)</p>
+            </div>
+
+            <form onsubmit="addGalleryItem(event)" class="bg-amber-50/70 p-4 rounded-2xl border border-amber-300 grid sm:grid-cols-12 gap-3">
+              <input type="text" id="new-gal-title" required placeholder="මාතෘකාව (උදා: Royal Red Kandyan)" class="sm:col-span-4 px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+              <select id="new-gal-category" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+                <option value="Kandyan">Kandyan (උඩරට)</option>
+                <option value="Indian">Indian (ඉන්දියානු)</option>
+                <option value="Homecoming">Homecoming (දෙවන ගමන)</option>
+              </select>
+              <input type="url" id="new-gal-image" placeholder="Image URL (Optional)" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+              <button type="submit" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-brand-red text-amber-200 font-bold text-xs">
+                + Add Look
+              </button>
+            </form>
+
+            <div id="cpanel-gallery-list" class="grid sm:grid-cols-3 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: CUSTOMER BOOKINGS -->
+        <section id="cpanel-tab-bookings" class="cpanel-tab-panel hidden bg-white rounded-3xl p-6 shadow-sm border border-stone-200 space-y-6">
+          <div class="border-b border-stone-200 pb-4 flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-brand-red">Bridal Appointment Bookings (වෙන්කරවා ගැනීම්)</h3>
+              <p class="text-xs text-stone-500">වෙබ් අඩවිය හරහා ලැබුණු සියලුම මනාලි වෙන්කරවා ගැනීම්</p>
+            </div>
+          </div>
+
+          <div id="cpanel-bookings-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- TAB 6: BACKUP & RESET -->
+        <section id="cpanel-tab-backup" class="cpanel-tab-panel hidden bg-white rounded-3xl p-6 shadow-sm border border-stone-200 space-y-6">
+          <div class="border-b border-stone-200 pb-4">
+            <h3 class="text-xl font-bold text-brand-red">Backup, Export & Reset Settings</h3>
+            <p class="text-xs text-stone-500">ඔබගේ වෙබ් අඩවියේ දත්ත Backup කර ගැනීමට හෝ මුල් තත්ත්වයට පත් කිරීමට</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl border border-amber-300 bg-amber-50/50 space-y-3">
+              <h4 class="font-bold text-stone-800"><i class="fa-solid fa-download text-amber-600 mr-2"></i>Export Configuration (JSON)</h4>
+              <p class="text-xs text-stone-600">ඔබ වෙනස් කළ වර්ණ, පැකේජ සහ තොරතුරු JSON ගොනුවක් ලෙස බාගත කර ගන්න.</p>
+              <button onclick="exportConfig()" class="px-4 py-2 rounded-xl bg-amber-500 text-red-950 font-bold text-xs hover:bg-amber-400">
+                Download Backup JSON
+              </button>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-red-200 bg-red-50/50 space-y-3">
+              <h4 class="font-bold text-red-900"><i class="fa-solid fa-rotate-left text-red-700 mr-2"></i>Reset to Default Template</h4>
+              <p class="text-xs text-stone-600">සියලුම වෙනස්කම් ඉවත් කර Manali Bridal මුල් සැකසුමට නැවත පත් කරන්න.</p>
+              <button onclick="resetToDefault()" class="px-4 py-2 rounded-xl bg-red-800 text-white font-bold text-xs hover:bg-red-700">
+                Reset All Settings
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC & LIVE cPanel STATE ENGINE                           -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'manali_bridal_cpanel_v1';
+
+    // Default Initial Site Data
+    const defaultSiteData = {
+      lang: 'si',
+      general: {
+        salonName: 'Manali Bridal',
+        tagline: 'මනාලි මංගල හැඩගැන්වීම්',
+        heroBadge: "Sri Lanka's Premier Royal Bridal Studio",
+        heroHeading: 'ඔබේ සිහින මංගල දිනය වඩාත් සුන්දර කරන්න - Manali Bridal',
+        heroSubheading: 'සාම්ප්‍රදායික උඩරට (Kandyan), ඉන්දියානු සහ නවීන මනාලි හැඩගැන්වීම් සමඟ ඔබේ ජීවිතයේ සුන්දරම දිනය රාජකීය ලෙස සරසා ගන්න.',
+        phone: '077 123 4567',
+        whatsapp: '+94 77 123 4567',
+        email: 'info@manalibridal.lk',
+        address: 'No. 45, Kandy Road, Colombo 07',
+        hours: 'Open: 8.30 AM - 7.30 PM'
+      },
+      theme: {
+        primaryRed: '#8B0000',
+        primaryRedLight: '#B91C1C',
+        accentGold: '#F59E0B',
+        bgCream: '#FFFBEB'
+      },
+      services: [
+        {
+          id: 'srv-1',
+          icon: 'fa-crown',
+          title: 'උඩරට මනාලි හැඩගැන්වීම (Kandyan Bridal)',
+          desc: 'සාම්ප්‍රදායික ඔසරිය ඇන්දවීම, හත්පට මාල සහ රාජකීය උඩරට ආභරණ කට්ටල සමඟ අංගසම්පූර්ණ හැඩගැන්වීම.'
+        },
+        {
+          id: 'srv-2',
+          icon: 'fa-wand-magic-sparkles',
+          title: 'HD & Airbrush Bridal Makeup',
+          desc: 'දිගු වේලාවක් නොවෙනස්ව පවතින, ඡායාරූප සහ වීඩියෝ සඳහා ඉතා ස්වාභාවික දීප්තියක් ලබා දෙන ජාත්‍යන්තර තත්ත්වයේ මේකප්.'
+        },
+        {
+          id: 'srv-3',
+          icon: 'fa-gem',
+          title: 'ඉන්දියානු සහ නවීන මනාලි (Indian & Modern)',
+          desc: 'Lehenga, Saree Draping සහ නවීන විලාසිතාවන්ට ගැළපෙන සුඛෝපභෝගී මංගල හැඩගැන්වීම්.'
+        },
+        {
+          id: 'srv-4',
+          icon: 'fa-heart',
+          title: 'දෙවන ගමන සහ Pre-Shoot (Homecoming)',
+          desc: 'Homecoming දිනය සඳහා රතු සහ රන්වන් සාරි විලාසිතා සහ Pre-shoot සඳහා විශේෂ හැඩගැන්වීම්.'
+        },
+        {
+          id: 'srv-5',
+          icon: 'fa-spa',
+          title: 'Pre-Bridal Skin & Glow Facial',
+          desc: 'මංගල දිනයට පෙර සම පැහැපත් හා නිරෝගී කිරීමට විශේෂ Gold Facial සහ Bridal Skin Care පැකේජ.'
+        },
+        {
+          id: 'srv-6',
+          icon: 'fa-users',
+          title: 'දෙවන මනාලියන් (Bridesmaids & Flower Girls)',
+          desc: 'මංගල තේමාවට ගැළපෙන පරිදි දෙවන මනාලියන් සහ මල් කුමරියන් හැඩගැන්වීම.'
+        }
+      ],
+      packages: [
+        {
+          id: 'pkg-1',
+          name: 'Gold Kandyan Package',
+          price: 'Rs. 65,000',
+          badge: 'Classic Choice',
+          featured: false,
+          features: [
+            'උඩරට හෝ ඉන්දියානු මනාලි හැඩගැන්වීම',
+            'HD Bridal Makeup & Hair Styling',
+            'සම්පූර්ණ රන් ආභරණ කට්ටලය (Jewellery Set)',
+            'නොමිලේ Bridal Trial & Skin Consultation'
+          ]
+        },
+        {
+          id: 'pkg-2',
+          name: 'Royal Crimson Signature',
+          price: 'Rs. 95,000',
+          badge: 'Most Popular',
+          featured: true,
+          features: [
+            'මංගල දිනය + දෙවන ගමන (Wedding + Homecoming)',
+            'Luxury Airbrush / HD Waterproof Makeup',
+            'රාජකීය උඩරට ආභරණ කට්ටල 2ක්',
+            'Pre-Bridal Gold Glow Facial සත්කාරය',
+            'හෝටලයට පැමිණ සේවාව ලබා දීම (On-Location)'
+          ]
+        },
+        {
+          id: 'pkg-3',
+          name: 'Platinum Full Wedding',
+          price: 'Rs. 135,000',
+          badge: 'All-Inclusive',
+          featured: false,
+          features: [
+            'මනාලිය (Wedding + Homecoming + Pre-Shoot)',
+            'දෙවන මනාලියන් 2ක් සහ මල් කුමරියන් 2ක්',
+            'සියලුම ආභරණ කට්ටල සහ මල් කළඹ උපදේශන',
+            'Full Bridal Skin & Nail Care Package',
+            'මංගල දිනය පුරා Touch-up සහාය'
+          ]
+        }
+      ],
+      gallery: [
+        {
+          id: 'gal-1',
+          title: 'රාජකීය රතු උඩරට මනාලි (Royal Red Kandyan)',
+          category: 'Kandyan',
+          desc: 'රන්වන් හත්පට මාල සහ රතු පැහැති සාම්ප්‍රදායික ඔසරිය',
+          imageUrl: ''
+        },
+        {
+          id: 'gal-2',
+          title: 'ස්වර්ණමය උඩරට විලාසිතාව (Golden Osariya)',
+          category: 'Kandyan',
+          desc: 'සුදු සහ රන්වන් මිශ්‍ර සාම්ප්‍රදායික මංගල හැඩගැන්වීම',
+          imageUrl: ''
+        },
+        {
+          id: 'gal-3',
+          title: 'Crimson Bridal Lehenga Look',
+          category: 'Indian',
+          desc: 'තද රතු සහ රන්වන් වැඩ දැමූ ඉන්දියානු මනාලි විලාසිතාව',
+          imageUrl: ''
+        },
+        {
+          id: 'gal-4',
+          title: 'දෙවන ගමන රතු සාරි (Red Homecoming Saree)',
+          category: 'Homecoming',
+          desc: 'Homecoming දිනය සඳහා සුඛෝපභෝගී රතු සහ රන්වන් සාරි හැඩගැන්වීම',
+          imageUrl: ''
+        },
+        {
+          id: 'gal-5',
+          title: 'HD Soft Glam Bridal Makeup',
+          category: 'Indian',
+          desc: 'ස්වාභාවික දීප්තිය සහිත නවීන මංගල වේශ නිරූපණය',
+          imageUrl: ''
+        },
+        {
+          id: 'gal-6',
+          title: 'Maroon & Gold Temple Bride',
+          category: 'Homecoming',
+          desc: 'චාම් සහ රාජකීය පෙනුමැති දෙවන ගමන මනාලි හැඩගැන්වීම',
+          imageUrl: ''
+        }
+      ],
+      bookings: [
+        {
+          id: 'bk-demo-1',
+          name: 'කවින්ද්‍යා ජයසූරිය',
+          phone: '071 456 7890',
+          date: '2026-12-20',
+          package: 'Royal Crimson Signature (Rs. 95,000)',
+          notes: 'Kandyan Wedding + Red Homecoming (Colombo)',
+          status: 'Confirmed'
+        }
+      ]
+    };
+
+    // Load State from localStorage or fallback to default
+    let siteData = loadState();
+    let currentGalleryFilter = 'All';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        console.error('Error loading state:', e);
+      }
+      return JSON.parse(JSON.stringify(defaultSiteData));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      } catch (e) {
+        console.error('Error saving state:', e);
+      }
+      renderAll();
+    }
+
+    // Toast Notification Helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-stone-900 border-amber-400 text-amber-100' : 'bg-red-900 border-red-400 text-white';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all transform translate-y-2 opacity-0 ${bgClass}`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-amber-400' : 'fa-circle-exclamation text-amber-300'}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Bilingual UI Dictionary
+    const i18nLabels = {
+      si: {
+        navHome: 'මුල් පිටුව',
+        navServices: 'සේවාවන්',
+        navPackages: 'මංගල පැකේජ',
+        navGallery: 'ඡායාරූප එකතුව',
+        navBook: 'දිනයක් වෙන්කරන්න',
+        ctaBook: 'උපදේශනයක් වෙන්කරන්න',
+        ctaPackages: 'මංගල පැකේජ බලන්න',
+        statBrides: 'සතුටු වූ මනාලියන්',
+        statExp: 'පළපුරුද්ද',
+        statLuxury: 'උසස් තත්ත්වයේ ආලේපන',
+        servicesTitle: 'අපගේ විශේෂ මංගල සේවාවන්',
+        servicesSubtitle: 'ඔබේ සමේ ස්වභාවයට සහ මංගල තේමාවට ගැළපෙන පරිදි සැකසූ සුවිශේෂී රූපලාවණ්‍ය සේවාවන්',
+        packagesTitle: 'මංගල හැඩගැන්වීම් පැකේජ',
+        packagesSubtitle: 'ඔබේ අවශ්‍යතාවයට ගැළපෙන පැකේජය තෝරා පහසුවෙන් දිනය වෙන්කරවා ගන්න',
+        galleryTitle: 'මනාලි හැඩගැන්වීම් එකතුව',
+        bookTitle: 'ඔබේ මංගල දිනය අදම වෙන්කරවා ගන්න',
+        bookSubtitle: 'පහත පෝරමය පුරවා ඔබේ දිනය වෙන්කරන්න. අපගේ ප්‍රධාන රූපලාවණ්‍ය ශිල්පිනිය ඔබව ඉක්මනින් සම්බන්ධ කර ගනු ඇත.',
+        formHeader: 'මනාලි වෙන්කරවා ගැනීමේ පෝරමය',
+        lblName: 'මනාලියගේ නම (Bride\'s Name) *',
+        lblPhone: 'දුරකථන / WhatsApp අංකය *',
+        lblDate: 'මංගල දිනය (Wedding Date) *',
+        lblPackage: 'තෝරාගත් පැකේජය (Select Package)',
+        lblNotes: 'විශේෂ සටහන් (Additional Notes)',
+        btnSubmitBook: 'දිනය වෙන්කරන්න (Confirm Request)'
+      },
+      en: {
+        navHome: 'Home',
+        navServices: 'Services',
+        navPackages: 'Bridal Packages',
+        navGallery: 'Lookbook',
+        navBook: 'Book Now',
+        ctaBook: 'Book Consultation',
+        ctaPackages: 'Explore Packages',
+        statBrides: 'Happy Brides',
+        statExp: 'Experience',
+        statLuxury: 'Luxury Cosmetics',
+        servicesTitle: 'Our Signature Bridal Services',
+        servicesSubtitle: 'Tailored beauty and bridal dressing artistry crafted for your special day',
+        packagesTitle: 'Royal Bridal Packages',
+        packagesSubtitle: 'Select your ideal bridal package and reserve your wedding date effortlessly',
+        galleryTitle: 'Bridal Lookbook Showcase',
+        bookTitle: 'Reserve Your Dream Wedding Date Today',
+        bookSubtitle: 'Fill out the form below to request your bridal consultation. Your submission syncs directly with our studio cPanel.',
+        formHeader: 'Bridal Appointment Form',
+        lblName: "Bride's Full Name *",
+        lblPhone: 'Phone / WhatsApp Number *',
+        lblDate: 'Wedding Date *',
+        lblPackage: 'Selected Bridal Package',
+        lblNotes: 'Special Notes / Venue Location',
+        btnSubmitBook: 'Confirm Booking Request'
+      }
+    };
+
+    function toggleLanguage() {
+      siteData.lang = siteData.lang === 'si' ? 'en' : 'si';
+      saveState();
+      showToast(siteData.lang === 'si' ? 'භාෂාව සිංහලට මාරු කරන ලදී' : 'Language switched to English');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Apply CSS Custom Properties from Theme State
+    function applyThemeVariables() {
+      const root = document.documentElement;
+      root.style.setProperty('--primary-red', siteData.theme.primaryRed);
+      root.style.setProperty('--primary-red-light', siteData.theme.primaryRedLight);
+      root.style.setProperty('--accent-gold', siteData.theme.accentGold);
+      root.style.setProperty('--bg-cream', siteData.theme.bgCream);
+    }
+
+    // Render Entire Customer Site + Sync cPanel Inputs
+    function renderAll() {
+      applyThemeVariables();
+
+      // Update Static i18n Labels
+      const dict = i18nLabels[siteData.lang] || i18nLabels.si;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      // Update General Text Fields
+      const g = siteData.general;
+      document.getElementById('nav-salon-name').textContent = g.salonName;
+      document.getElementById('nav-tagline').textContent = g.tagline;
+      document.getElementById('hero-badge').textContent = g.heroBadge;
+      document.getElementById('hero-heading').textContent = g.heroHeading;
+      document.getElementById('hero-subheading').textContent = g.heroSubheading;
+      document.getElementById('top-phone').textContent = g.phone;
+      document.getElementById('top-address').textContent = g.address;
+      document.getElementById('top-hours').textContent = g.hours;
+      document.getElementById('book-phone').textContent = g.phone;
+      document.getElementById('book-whatsapp').textContent = g.whatsapp;
+      document.getElementById('book-address').textContent = g.address;
+      document.getElementById('footer-salon-name').textContent = g.salonName;
+      document.getElementById('footer-address').textContent = g.address;
+      document.getElementById('footer-phone').textContent = g.phone;
+      document.getElementById('footer-email').textContent = g.email;
+      document.getElementById('copyright-name').textContent = g.salonName;
+
+      renderServices();
+      renderPackages();
+      renderGallery();
+      renderCpanelData();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = siteData.services.map(srv => `
+        <div class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-xl transition border border-amber-200/80 group flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-red text-amber-300 flex items-center justify-center text-xl mb-5 shadow-md border border-amber-400/50 group-hover:scale-105 transition">
+              <i class="fa-solid ${srv.icon || 'fa-crown'}"></i>
+            </div>
+            <h3 class="font-bridal-serif text-lg font-bold text-brand-red mb-2">${srv.title}</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">${srv.desc}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-amber-100 flex items-center justify-between text-xs font-bold text-amber-700">
+            <span>Manali Bridal Signature</span>
+            <a href="#booking" class="text-brand-red hover:underline">Book <i class="fa-solid fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById('packages-grid');
+      const select = document.getElementById('booking-package');
+
+      grid.innerHTML = siteData.packages.map(pkg => {
+        const isFeatured = pkg.featured;
+        const cardClass = isFeatured
+          ? 'bg-brand-red text-white border-4 border-amber-400 shadow-2xl lg:-translate-y-2'
+          : 'bg-white text-stone-800 border-2 border-amber-300 shadow-md';
+        const titleClass = isFeatured ? 'text-amber-200' : 'text-brand-red';
+        const priceClass = isFeatured ? 'text-amber-300' : 'text-stone-900';
+        const checkClass = isFeatured ? 'text-amber-300' : 'text-brand-red';
+        const textClass = isFeatured ? 'text-amber-100/90' : 'text-stone-600';
+        const btnClass = isFeatured
+          ? 'gold-shimmer-btn font-extrabold'
+          : 'bg-brand-red text-amber-200 hover:opacity-95 font-bold';
+
+        return `
+          <div class="rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden ${cardClass}">
+            ${pkg.badge ? `<span class="self-start px-3 py-1 rounded-full text-xs font-bold mb-4 ${isFeatured ? 'bg-amber-400 text-red-950' : 'bg-amber-100 text-brand-red border border-amber-300'}">${pkg.badge}</span>` : ''}
+            <div>
+              <h3 class="font-bridal-serif text-2xl font-extrabold ${titleClass}">${pkg.name}</h3>
+              <p class="font-bridal-serif text-3xl sm:text-4xl font-extrabold mt-2 mb-6 ${priceClass}">${pkg.price}</p>
+              <ul class="space-y-3 text-sm mb-8">
+                ${pkg.features.map(f => `
+                  <li class="flex items-start gap-2.5 ${textClass}">
+                    <i class="fa-solid fa-circle-check mt-1 ${checkClass}"></i>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <button onclick="selectPackageForBooking('${pkg.name} (${pkg.price})')" class="w-full py-3.5 rounded-2xl text-sm shadow-md transition ${btnClass}">
+              පැකේජය තෝරන්න (Select Package)
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Populate Booking Dropdown
+      select.innerHTML = siteData.packages.map(pkg =>
+        `<option value="${pkg.name} (${pkg.price})">${pkg.name} — ${pkg.price}</option>`
+      ).join('') + `<option value="Custom Bridal Consultation">Custom Bridal Consultation</option>`;
+    }
+
+    function selectPackageForBooking(packageLabel) {
+      const select = document.getElementById('booking-package');
+      select.value = packageLabel;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast(`"${packageLabel}" තෝරා ගන්නා ලදී!`);
+    }
+
+    function filterGallery(category) {
+      currentGalleryFilter = category;
+      document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        if (btn.textContent.includes(category)) {
+          btn.className = 'gallery-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-red text-amber-200 shadow';
+        } else {
+          btn.className = 'gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-red border border-amber-300 hover:bg-amber-50';
+        }
+      });
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const items = currentGalleryFilter === 'All'
+        ? siteData.gallery
+        : siteData.gallery.filter(item => item.category === currentGalleryFilter);
+
+      grid.innerHTML = items.map(item => `
+        <div class="group rounded-3xl overflow-hidden bg-white border-2 border-amber-200 shadow-sm hover:shadow-xl transition flex flex-col">
+          <div class="h-56 relative overflow-hidden bg-gradient-to-br from-red-900 via-red-800 to-amber-700 flex items-center justify-center p-6">
+            ${item.imageUrl
+              ? `<img src="${item.imageUrl}" alt="${item.title}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
+              : `<div class="text-center text-amber-200 space-y-2">
+                   <div class="w-16 h-16 mx-auto rounded-full bg-amber-400/20 border border-amber-300/50 flex items-center justify-center">
+                     <i class="fa-solid fa-crown text-2xl text-amber-300"></i>
+                   </div>
+                   <p class="font-bridal-serif text-base font-bold text-amber-100">${item.category} Bridal Couture</p>
+                 </div>`
+            }
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm text-amber-200 text-xs font-bold border border-amber-400/40">
+              ${item.category}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bridal-serif font-bold text-brand-red text-lg">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-stone-600 mt-1">${item.desc || 'Manali Bridal Signature Styling'}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Submit Customer Booking Form
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const date = document.getElementById('booking-date').value;
+      const pkg = document.getElementById('booking-package').value;
+      const notes = document.getElementById('booking-notes').value.trim();
+
+      const newBooking = {
+        id: 'bk-' + Date.now(),
+        name,
+        phone,
+        date,
+        package: pkg,
+        notes,
+        status: 'Pending'
+      };
+
+      siteData.bookings.unshift(newBooking);
+      saveState();
+      e.target.reset();
+      showToast('ඔබේ මංගල වෙන්කරවා ගැනීම සාර්ථකව යොමු කරන ලදී! (Saved to cPanel)');
+    }
+
+    // =====================================================================
+    // cPanel / ADMIN DASHBOARD FUNCTIONS
+    // =====================================================================
+    function openCpanel() {
+      document.getElementById('customer-view').classList.add('hidden');
+      document.getElementById('cpanel-view').classList.remove('hidden');
+      renderCpanelData();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeCpanel() {
+      document.getElementById('cpanel-view').classList.add('hidden');
+      document.getElementById('customer-view').classList.remove('hidden');
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchCpanelTab(tabName) {
+      document.querySelectorAll('.cpanel-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`cpanel-tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.cpanel-tab-btn').forEach(btn => {
+        btn.className = 'cpanel-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-left text-sm font-semibold text-stone-700 hover:bg-amber-50';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = 'cpanel-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-left text-sm font-bold bg-brand-red text-amber-200 shadow';
+    }
+
+    function renderCpanelData() {
+      // Fill General Inputs
+      const g = siteData.general;
+      document.getElementById('cp-salon-name').value = g.salonName;
+      document.getElementById('cp-tagline').value = g.tagline;
+      document.getElementById('cp-hero-badge').value = g.heroBadge;
+      document.getElementById('cp-hero-heading').value = g.heroHeading;
+      document.getElementById('cp-hero-subheading').value = g.heroSubheading;
+      document.getElementById('cp-phone').value = g.phone;
+      document.getElementById('cp-whatsapp').value = g.whatsapp;
+      document.getElementById('cp-email').value = g.email;
+      document.getElementById('cp-hours').value = g.hours;
+      document.getElementById('cp-address').value = g.address;
+
+      // Fill Theme Pickers
+      document.getElementById('cp-color-red').value = siteData.theme.primaryRed;
+      document.getElementById('hex-red').textContent = siteData.theme.primaryRed;
+      document.getElementById('cp-color-red-light').value = siteData.theme.primaryRedLight;
+      document.getElementById('hex-red-light').textContent = siteData.theme.primaryRedLight;
+      document.getElementById('cp-color-gold').value = siteData.theme.accentGold;
+      document.getElementById('hex-gold').textContent = siteData.theme.accentGold;
+      document.getElementById('cp-color-bg').value = siteData.theme.bgCream;
+      document.getElementById('hex-bg').textContent = siteData.theme.bgCream;
+
+      // Render Packages in cPanel
+      document.getElementById('cpanel-packages-list').innerHTML = siteData.packages.map((pkg, idx) => `
+        <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-brand-red">${pkg.name}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-red-950 text-xs font-extrabold">${pkg.price}</span>
+              ${pkg.featured ? '<span class="text-[11px] px-2 py-0.5 rounded bg-red-800 text-amber-200">Featured</span>' : ''}
+            </div>
+            <p class="text-xs text-stone-600">${pkg.features.join(' • ')}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="editPackagePrompt(${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-200">
+              <i class="fa-solid fa-pen mr-1"></i>Edit Price/Name
+            </button>
+            <button onclick="deletePackage(${idx})" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-800 text-xs font-bold hover:bg-red-200">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Services in cPanel
+      document.getElementById('cpanel-services-list').innerHTML = siteData.services.map((srv, idx) => `
+        <div class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50 flex items-start justify-between gap-3">
+          <div>
+            <p class="font-bold text-sm text-brand-red">${srv.title}</p>
+            <p class="text-xs text-stone-600 mt-0.5">${srv.desc}</p>
+          </div>
+          <button onclick="deleteService(${idx})" class="text-red-700 hover:text-red-900 p-1.5">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // Render Gallery in cPanel
+      document.getElementById('cpanel-gallery-list').innerHTML = siteData.gallery.map((gal, idx) => `
+        <div class="p-3 rounded-2xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-200 text-red-900">${gal.category}</span>
+            <p class="font-bold text-xs text-stone-800 mt-1">${gal.title}</p>
+          </div>
+          <button onclick="deleteGalleryItem(${idx})" class="text-red-700 hover:text-red-900 p-1.5">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // Render Bookings in cPanel
+      document.getElementById('cpanel-booking-badge').textContent = siteData.bookings.length;
+      const bookingsList = document.getElementById('cpanel-bookings-list');
+      if (siteData.bookings.length === 0) {
+        bookingsList.innerHTML = `<p class="text-sm text-stone-500 text-center py-8">තවමත් වෙන්කරවා ගැනීම් නොමැත.</p>`;
+      } else {
+        bookingsList.innerHTML = siteData.bookings.map((bk, idx) => `
+          <div class="p-4 rounded-2xl border ${bk.status === 'Confirmed' ? 'border-emerald-300 bg-emerald-50/40' : 'border-amber-300 bg-amber-50/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-base text-stone-900">${bk.name}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${bk.status === 'Confirmed' ? 'bg-emerald-600 text-white' : 'bg-amber-400 text-red-950'}">${bk.status}</span>
+                <span class="text-xs font-semibold text-brand-red"><i class="fa-solid fa-calendar mr-1"></i>${bk.date}</span>
+              </div>
+              <p class="text-xs font-semibold text-stone-700"><i class="fa-solid fa-phone mr-1 text-amber-600"></i>${bk.phone} | <i class="fa-solid fa-gem mr-1 text-red-700"></i>${bk.package}</p>
+              ${bk.notes ? `<p class="text-xs text-stone-500">Note: ${bk.notes}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              ${bk.status !== 'Confirmed' ? `
+                <button onclick="confirmBooking(${idx})" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
+                  <i class="fa-solid fa-check mr-1"></i>Confirm
+                </button>` : ''}
+              <button onclick="deleteBooking(${idx})" class="px-3 py-1.5 rounded-xl bg-red-100 text-red-800 text-xs font-bold hover:bg-red-200">
+                Delete
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function saveGeneralSettings() {
+      siteData.general = {
+        salonName: document.getElementById('cp-salon-name').value.trim() || 'Manali Bridal',
+        tagline: document.getElementById('cp-tagline').value.trim(),
+        heroBadge: document.getElementById('cp-hero-badge').value.trim(),
+        heroHeading: document.getElementById('cp-hero-heading').value.trim(),
+        heroSubheading: document.getElementById('cp-hero-subheading').value.trim(),
+        phone: document.getElementById('cp-phone').value.trim(),
+        whatsapp: document.getElementById('cp-whatsapp').value.trim(),
+        email: document.getElementById('cp-email').value.trim(),
+        hours: document.getElementById('cp-hours').value.trim(),
+        address: document.getElementById('cp-address').value.trim()
+      };
+      saveState();
+      showToast('General settings සාර්ථකව Save කරන ලදී!');
+    }
+
+    function applyColorPreset(red, redLight, gold, bg) {
+      siteData.theme = {
+        primaryRed: red,
+        primaryRedLight: redLight,
+        accentGold: gold,
+        bgCream: bg
+      };
+      saveState();
+      showToast('නව රතු සහ රන්වන් වර්ණ තේමාව යොදන ලදී!');
+    }
+
+    function updateCustomColors() {
+      siteData.theme = {
+        primaryRed: document.getElementById('cp-color-red').value,
+        primaryRedLight: document.getElementById('cp-color-red-light').value,
+        accentGold: document.getElementById('cp-color-gold').value,
+        bgCream: document.getElementById('cp-color-bg').value
+      };
+      saveState();
+      showToast('වර්ණ යාවත්කාලීන කරන ලදී!');
+    }
+
+    function addPackage(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-pkg-name').value.trim();
+      const price = document.getElementById('new-pkg-price').value.trim();
+      const badge = document.getElementById('new-pkg-badge').value.trim();
+      const featuresRaw = document.getElementById('new-pkg-features').value.trim();
+      const featured = document.getElementById('new-pkg-featured').checked;
+
+      const features = featuresRaw.split(',').map(s => s.trim()).filter(Boolean);
+      siteData.packages.push({
+        id: 'pkg-' + Date.now(),
+        name,
+        price,
+        badge,
+        featured,
+        features
+      });
+      e.target.reset();
+      saveState();
+      showToast('නව මංගල පැකේජය එකතු කරන ලදී!');
+    }
+
+    function editPackagePrompt(idx) {
+      const pkg = siteData.packages[idx];
+      // Inline quick toggle of featured status + price update via clean inline card replacement
+      const list = document.getElementById('cpanel-packages-list');
+      const card = list.children[idx];
+      card.innerHTML = `
+        <div class="w-full space-y-2">
+          <div class="grid sm:grid-cols-3 gap-2">
+            <input type="text" id="edit-pkg-name-${idx}" value="${pkg.name}" class="px-3 py-2 rounded-lg border border-amber-400 text-xs font-bold" />
+            <input type="text" id="edit-pkg-price-${idx}" value="${pkg.price}" class="px-3 py-2 rounded-lg border border-amber-400 text-xs font-bold" />
+            <input type="text" id="edit-pkg-badge-${idx}" value="${pkg.badge || ''}" placeholder="Badge" class="px-3 py-2 rounded-lg border border-amber-400 text-xs" />
+          </div>
+          <input type="text" id="edit-pkg-feat-${idx}" value="${pkg.features.join(', ')}" class="w-full px-3 py-2 rounded-lg border border-amber-400 text-xs" />
+          <div class="flex justify-end gap-2">
+            <button onclick="renderCpanelData()" class="px-3 py-1 rounded-lg bg-stone-200 text-xs font-bold">Cancel</button>
+            <button onclick="saveEditedPackage(${idx})" class="px-4 py-1 rounded-lg bg-brand-red text-amber-200 text-xs font-bold">Save Package</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveEditedPackage(idx) {
+      siteData.packages[idx].name = document.getElementById(`edit-pkg-name-${idx}`).value.trim();
+      siteData.packages[idx].price = document.getElementById(`edit-pkg-price-${idx}`).value.trim();
+      siteData.packages[idx].badge = document.getElementById(`edit-pkg-badge-${idx}`).value.trim();
+      siteData.packages[idx].features = document.getElementById(`edit-pkg-feat-${idx}`).value.split(',').map(s => s.trim()).filter(Boolean);
+      saveState();
+      showToast('පැකේජය යාවත්කාලීන කරන ලදී!');
+    }
+
+    function deletePackage(idx) {
+      siteData.packages.splice(idx, 1);
+      saveState();
+      showToast('පැකේජය ඉවත් කරන ලදී.');
+    }
+
+    function addService(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-srv-title').value.trim();
+      const desc = document.getElementById('new-srv-desc').value.trim();
+      siteData.services.push({
+        id: 'srv-' + Date.now(),
+        icon: 'fa-sparkles',
+        title,
+        desc
+      });
+      e.target.reset();
+      saveState();
+      showToast('නව සේවාව එකතු කරන ලදී!');
+    }
+
+    function deleteService(idx) {
+      siteData.services.splice(idx, 1);
+      saveState();
+      showToast('සේවාව ඉවත් කරන ලදී.');
+    }
+
+    function addGalleryItem(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-gal-title').value.trim();
+      const category = document.getElementById('new-gal-category').value;
+      const imageUrl = document.getElementById('new-gal-image').value.trim();
+      siteData.gallery.unshift({
+        id: 'gal-' + Date.now(),
+        title,
+        category,
+        desc: `${category} Bridal Styling by Manali Bridal`,
+        imageUrl
+      });
+      e.target.reset();
+      saveState();
+      showToast('නව Lookbook අයිතමය එකතු කරන ලදී!');
+    }
+
+    function deleteGalleryItem(idx) {
+      siteData.gallery.splice(idx, 1);
+      saveState();
+      showToast('Lookbook අයිතමය ඉවත් කරන ලදී.');
+    }
+
+    function confirmBooking(idx) {
+      siteData.bookings[idx].status = 'Confirmed';
+      saveState();
+      showToast('වෙන්කරවා ගැනීම තහවුරු (Confirmed) කරන ලදී!');
+    }
+
+    function deleteBooking(idx) {
+      siteData.bookings.splice(idx, 1);
+      saveState();
+      showToast('වෙන්කරවා ගැනීම ඉවත් කරන ලදී.');
+    }
+
+    function exportConfig() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(siteData, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute('href', dataStr);
+      dlAnchor.setAttribute('download', 'manali-bridal-backup.json');
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast('Backup JSON ගොනුව බාගත වේ...');
+    }
+
+    function resetToDefault() {
+      siteData = JSON.parse(JSON.stringify(defaultSiteData));
+      saveState();
+      showToast('සියලුම සැකසුම් මුල් තත්ත්වයට පත් කරන ලදී!');
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
